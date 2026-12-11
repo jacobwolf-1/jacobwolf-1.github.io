@@ -348,14 +348,14 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;font-size:14.5px;colo
     </article>
 
     <article class="app">
-      <h3><a href="https://github.com/quentinmaret/macro-placement">Macro placer</a></h3>
-      <p class="cmd">./macro_placer --tournament --deterministic</p>
+      <h3><a href="https://github.com/jacobwolf-1/FastLog">FastLog</a></h3>
+      <p class="cmd">./fastlog --serve --openapi</p>
       <ul>
-        <li>Co-developed a deterministic tournament placer for the Partcl/HRT challenge that generates and ranks VLSI macro-placement candidates.</li>
-        <li>Candidate generation and scoring, graph/anchor heuristics and spacing metrics to optimize proxy cost.</li>
-        <li>Experiment logging and ablation tools to evaluate individual heuristics.</li>
+        <li>Nutrition-tracking MVP spanning a SwiftUI app and Supabase backend: meal logging, daily macro targets, dashboards.</li>
+        <li>Assistants can log meals and update targets through authenticated REST endpoints documented with OpenAPI.</li>
+        <li>PostgreSQL model for logs, saved meals and targets, with saved-meal alias resolution and app sync.</li>
       </ul>
-      <p class="stack">Python &middot; PyTorch &middot; NumPy &middot; OpenROAD</p>
+      <p class="stack">SwiftUI &middot; Supabase &middot; PostgreSQL &middot; TypeScript &middot; HealthKit</p>
     </article>
 
     <article class="app">
@@ -370,14 +370,25 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;font-size:14.5px;colo
     </article>
 
     <article class="app">
-      <h3><a href="https://github.com/jacobwolf-1/FastLog">FastLog</a></h3>
-      <p class="cmd">./fastlog --serve --openapi</p>
+      <h3><a href="https://github.com/jacobwolf-1/Shrink-Trace">Shrink Trace</a></h3>
+      <p class="cmd">./shrink_trace --quant=int8,int4,binary,pq --rerank=100</p>
       <ul>
-        <li>Nutrition-tracking MVP spanning a SwiftUI app and Supabase backend: meal logging, daily macro targets, dashboards.</li>
-        <li>Assistants can log meals and update targets through authenticated REST endpoints documented with OpenAPI.</li>
-        <li>PostgreSQL model for logs, saved meals and targets, with saved-meal alias resolution and app sync.</li>
+        <li>Co-authored a study of how far netFound embeddings of network traces (8,756 flows, 37 classes) can be compressed before top-10 similarity search degrades.</li>
+        <li>Benchmarked scalar (int8/int4), binary and product quantization in FAISS, with and without float32 reranking of a 100-candidate shortlist.</li>
+        <li>int8 kept 99.75% recall@10 at a quarter of the index size; binary codes saved ~97% of storage, and reranking brought recall back to 99%.</li>
       </ul>
-      <p class="stack">SwiftUI &middot; Supabase &middot; PostgreSQL &middot; TypeScript &middot; HealthKit</p>
+      <p class="stack">Python &middot; FAISS &middot; NumPy &middot; pandas &middot; netFound</p>
+    </article>
+
+    <article class="app">
+      <h3><a href="https://github.com/quentinmaret/macro-placement">Macro placer</a></h3>
+      <p class="cmd">./macro_placer --tournament --deterministic</p>
+      <ul>
+        <li>Co-developed a deterministic tournament placer for the Partcl/HRT challenge that generates and ranks VLSI macro-placement candidates.</li>
+        <li>Candidate generation and scoring, graph/anchor heuristics and spacing metrics to optimize proxy cost.</li>
+        <li>Experiment logging and ablation tools to evaluate individual heuristics.</li>
+      </ul>
+      <p class="stack">Python &middot; PyTorch &middot; NumPy &middot; OpenROAD</p>
     </article>
 
     <article class="app">
