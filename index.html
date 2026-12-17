@@ -70,7 +70,8 @@ h1{font-weight:600;font-size:clamp(40px,6vw,58px);line-height:1.05;letter-spacin
 .links{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:2px 22px}
 
 /* sections */
-section{border-top:1px solid var(--ink);padding:14px 0 48px}
+section{border-top:1px solid var(--ink);padding:14px 0 32px}
+section p:last-child{margin-bottom:0}
 h2{font-weight:600;font-size:26px;line-height:1.2;margin-bottom:16px}
 h2 .n{color:var(--accent);font-weight:400;margin-right:.4em}
 h3{font-weight:600;font-size:19.5px;line-height:1.3}
@@ -83,7 +84,7 @@ h3{font-weight:600;font-size:19.5px;line-height:1.3}
 /* tables */
 table{width:100%;border-collapse:collapse;font-size:16px}
 td{padding:9px 18px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
-tr:last-child td{border-bottom:0}
+tr:last-child td{border-bottom:0;padding-bottom:0}
 td.k{font-style:italic;white-space:nowrap;color:var(--accent)}
 td.m{white-space:nowrap;color:var(--soft);text-align:right;padding-right:0}
 
@@ -156,7 +157,7 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;font-size:14.5px;colo
   .hero h1{padding-right:96px}
   .pfp{top:18px;width:72px;height:72px;border-radius:50%}
   .front,.lead,.apps,.trip,.shelf{grid-template-columns:minmax(0,1fr)}
-  .front > div + div{border-top:1px solid var(--rule);padding-top:12px;margin-top:8px}
+  .front > div + div{border-top:1px solid var(--rule);padding-top:12px;margin-top:22px}
   .job{grid-template-columns:minmax(0,1fr)}
   td.k{white-space:normal}
   .globe{margin:0 auto}
@@ -203,7 +204,7 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;font-size:14.5px;colo
     <div>
       <h2><span class="n">1.</span>About</h2>
       <p>Most recently I was a quant dev intern at Maritime Capital LLC, working on pipelines that backtest LLM forecasts on historical L2 order books.</p>
-      <p>In that internship I built executability filters from orderbook data for trading strategy backtests, then used liquidity and capacity limits to make a deployment reccomendation.</p>
+      <p>In that internship I built executability filters from orderbook data for trading strategy backtests, then used liquidity and capacity limits to make a deployment recommendation.</p>
       <p>Previously, I shipped user facing features and refactored front end components at Coding Flora, and built Python scrapers and pipelines for 10,000+ CRM records at Metrica IL.</p>
       <p>Right now I am in the early stages of building on top of Hyperliquid, an on-chain exchange.</p>
     </div>
@@ -216,7 +217,7 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;font-size:14.5px;colo
         <li>Data infra</li>
         <li>AI agents</li>
         <li>Quant dev</li>
-        <li>Generalist SWE</li>
+        <li>SWE/FDE</li>
       </ul>
       <p class="note">Especially interested in performance work, data pipelines, trading infra, and agent tooling, but just as happy on a team where I can pick up whatever needs building.</p>
     </div>
@@ -230,7 +231,7 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;font-size:14.5px;colo
       <tr><td class="k">Systems</td><td>C and ARMv8 assembly for kernels and performance work</td></tr>
       <tr><td class="k">Data &amp; ML</td><td>Python (pandas, netml, sklearn, NumPy, PyTorch, matplotlib) and SQL</td></tr>
       <tr><td class="k">App dev</td><td>Swift, TypeScript, JavaScript, React, Django, HTML/CSS</td></tr>
-      <tr><td class="k">Tools</td><td>Linux, Git, pytest, REST APIs, OAuth</td></tr>
+      <tr><td class="k">Databases &amp; infra</td><td>PostgreSQL, Supabase, Linux, Git, GDB, REST APIs, OpenAPI</td></tr>
       <tr><td class="k">Coursework</td><td>Operating Systems, Computer Architecture, Systems Programming, Computer Security, ML for Computer Systems, Database Systems, Software Development, Theory of Algorithms, Formal Languages, Functional Programming, Discrete Math, Math of ML, Linear Algebra</td></tr>
       <tr><td class="k">Interests</td><td>Poker, soccer, cooking, hiking, the <i>A Song of Ice and Fire</i> book series, travel to former Soviet republics</td></tr>
     </tbody>
@@ -245,9 +246,10 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;font-size:14.5px;colo
     <div>
       <h3>Quantitative Developer Intern <em>&middot; Maritime Capital LLC</em></h3>
       <ul>
-        <li>Enabled backtesting of LLM-driven prediction-market strategies with Python/SQL pipelines combining forecasts, outcomes and historical L2 order books.</li>
-        <li>Reconstructed executable prices from L2 data; built taker and passive-entry backtests modeling fees, slippage, VWAP, fill probability and adverse selection.</li>
-        <li>Delivered a deployment recommendation by quantifying liquidity and capacity limits and separating statistical alpha from executable returns.</li>
+        <li>Built Python/SQL backtesting pipelines processing 90.6M order-book records (59.7 GB) and mapping 3,296 LLM forecasts to prediction markets.</li>
+        <li>Reconstructed L2 order books for 1,611 forecasts and modeled fees, slippage, price impact, and liquidity across trade sizes.</li>
+        <li>Developed timestamp aware replay and data integrity checks, validated with tests and five output validators.</li>
+        <li>Identified the limitations of midpoint based forecasting benchmarks and delivered a recommendation against deploying the tested strategy.</li>
       </ul>
     </div>
   </div>
@@ -257,8 +259,9 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;font-size:14.5px;colo
     <div>
       <h3>Software Engineering Intern <em>&middot; Coding Flora</em></h3>
       <ul>
-        <li>Shipped four user-facing features across three product workflows.</li>
-        <li>Refactored 10+ front-end components and reviewed changes for maintainability and release quality.</li>
+        <li>Implemented core coding-practice workflows in React Native and Expo for an AI powered iOS app used by ICPC teams, high schools, and university CS clubs.</li>
+        <li>Redesigned question and solution screens from Figma prototypes, implemented gesture driven feedback, and reduced shared toggle component code by 53% through refactoring.</li>
+        <li>Decoupled asynchronous voice processing state from global loading state to provide localized feedback.</li>
       </ul>
     </div>
   </div>
@@ -268,8 +271,8 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;font-size:14.5px;colo
     <div>
       <h3>Software Engineering Intern <em>&middot; Metrica IL</em></h3>
       <ul>
-        <li>Extracted 10,000+ CRM data points with Python scrapers (requests, pandas, xlrd).</li>
-        <li>Automated data preparation for financial dashboards through pipelines integrated with Power BI.</li>
+        <li>Extracted and transformed 10,000+ CRM data points with Python scrapers (requests, pandas, xlrd).</li>
+        <li>Automated data preparation for financial dashboards through pipelines integrated with Power BI for customer use.</li>
       </ul>
     </div>
   </div>
@@ -277,7 +280,7 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;font-size:14.5px;colo
   <table class="also">
     <caption>Additional experience</caption>
     <tbody>
-      <tr><td>Building Manager, UChicago Student Centers</td><td class="m">Mar 2026 &ndash; present</td></tr>
+      <tr><td>Building Manager, UChicago Student Centers &mdash; facility operations, event logistics, and AV systems.</td><td class="m">Mar 2026 &ndash; present</td></tr>
       <tr><td>Cohort member, Algo Group (SWE professional development cohort)</td><td class="m">Jan 2025 &ndash; present</td></tr>
       <tr><td>Torah Chair, Yavneh of Hyde Park. Organized and instructed 10&ndash;15 attendees weekly.</td><td class="m">Mar 2024 &ndash; Mar 2025</td></tr>
     </tbody>
@@ -292,8 +295,8 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;font-size:14.5px;colo
       <h3>ARMv8 simulator</h3>
       <p class="cmd">./armv8_sim --pipeline --bp=btb,pht --cache=lru</p>
       <ul>
-        <li>Cycle-accurate ARMv8 simulator in C for evaluating pipeline, cache and branch-prediction performance.</li>
-        <li>Hazard detection, forwarding and control-flow handling to model stalls and execution.</li>
+        <li>Cycle accurate ARMv8 simulator in C for evaluating pipeline, cache and branch prediction performance.</li>
+        <li>Hazard detection, forwarding and control flow handling to model stalls and execution.</li>
         <li>BTB/PHT branch prediction and LRU instruction/data caches, evaluated on benchmark traces.</li>
       </ul>
       <p class="stack">C &middot; ARMv8 &middot; architecture &middot; Git</p>
@@ -339,21 +342,32 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;font-size:14.5px;colo
       <h3>Pintos</h3>
       <p class="cmd">./pintos --threads --userprog --vm</p>
       <ul>
-        <li>Extended Pintos, a small x86 teaching operating system, from a bare kernel into one that runs real user programs.</li>
-        <li><b>Threads:</b> kernel thread scheduling and synchronization.</li>
-        <li><b>User programs:</b> loading and running user processes and handling their system calls.</li>
-        <li><b>Virtual memory:</b> paging so each process gets its own address space, independent of physical memory.</li>
+        <li>Extended an x86 teaching kernel to support user programs, virtual memory, and an extensible file system.</li>
+        <li>Implemented system calls, user-memory validation, and synchronized parent/child process execution.</li>
+        <li>Independently implemented demand paging, frame eviction, swap management, dynamic stack growth, and memory mapped files.</li>
+        <li>Extended the file system using linked index block allocation, hierarchical directories, and dynamic file growth.</li>
       </ul>
-      <p class="stack">C &middot; x86 &middot; concurrency &middot; virtual memory &middot; OS</p>
+      <p class="stack">C &middot; x86 &middot; GDB &middot; QEMU &middot; concurrency &middot; virtual memory</p>
     </article>
+
+    <article class="app">
+        <h3><a href="https://github.com/jacobwolf-1/Shrink-Trace">Shrink Trace</a></h3>
+        <p class="cmd">./shrink_trace --quant=int8,int4,binary,pq --rerank=100</p>
+        <ul>
+          <li>Co-authored a study of how far netFound embeddings of network traces (8,756 flows, 37 classes) can be compressed before top-10 similarity search degrades.</li>
+          <li>Benchmarked scalar (int8/int4), binary and product quantization in FAISS, with and without float32 reranking of a 100-candidate shortlist.</li>
+          <li>int8 kept 99.75% recall@10 at a quarter of the index size; binary codes saved ~97% of storage, and reranking brought recall back to 99%.</li>
+        </ul>
+        <p class="stack">Python &middot; FAISS &middot; NumPy &middot; pandas &middot; netFound</p>
+      </article>
 
     <article class="app">
       <h3><a href="https://github.com/jacobwolf-1/FastLog">FastLog</a></h3>
       <p class="cmd">./fastlog --serve --openapi</p>
       <ul>
-        <li>Nutrition-tracking MVP spanning a SwiftUI app and Supabase backend: meal logging, daily macro targets, dashboards.</li>
+        <li>Nutrition tracking MVP spanning a SwiftUI app and Supabase backend: meal logging, daily macro targets, dashboards.</li>
         <li>Assistants can log meals and update targets through authenticated REST endpoints documented with OpenAPI.</li>
-        <li>PostgreSQL model for logs, saved meals and targets, with saved-meal alias resolution and app sync.</li>
+        <li>PostgreSQL model for logs, saved meals and targets, with saved meal alias resolution and app sync.</li>
       </ul>
       <p class="stack">SwiftUI &middot; Supabase &middot; PostgreSQL &middot; TypeScript &middot; HealthKit</p>
     </article>
@@ -362,33 +376,11 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;font-size:14.5px;colo
       <h3><a href="https://github.com/jacobwolf-1/prediction-market-research">Prediction-market research</a></h3>
       <p class="cmd">./pm_research --espn --kalshi --lead-lag</p>
       <ul>
-        <li>Matched-sample study of whether live ESPN win-probability updates lead Kalshi NBA winner-market prices over short horizons.</li>
-        <li>Reproducible ESPN/Kalshi collection and matching pipeline, with lead-lag cross-correlation and shock-strategy backtests under a transaction-cost model.</li>
-        <li>Pinned dependencies and a CI-tested smoke path that runs from a fresh clone on synthetic fixtures.</li>
+        <li>Matched sample study of whether live ESPN win-probability updates lead Kalshi NBA winner-market prices over short horizons.</li>
+        <li>Reproducible ESPN/Kalshi collection and matching pipeline, with lead lag cross-correlation and shock-strategy backtests under a transaction-cost model.</li>
+        <li>Pinned dependencies and a CI tested smoke path that runs from a fresh clone on synthetic fixtures.</li>
       </ul>
       <p class="stack">Python &middot; pandas &middot; market microstructure &middot; prediction markets</p>
-    </article>
-
-    <article class="app">
-      <h3><a href="https://github.com/jacobwolf-1/Shrink-Trace">Shrink Trace</a></h3>
-      <p class="cmd">./shrink_trace --quant=int8,int4,binary,pq --rerank=100</p>
-      <ul>
-        <li>Co-authored a study of how far netFound embeddings of network traces (8,756 flows, 37 classes) can be compressed before top-10 similarity search degrades.</li>
-        <li>Benchmarked scalar (int8/int4), binary and product quantization in FAISS, with and without float32 reranking of a 100-candidate shortlist.</li>
-        <li>int8 kept 99.75% recall@10 at a quarter of the index size; binary codes saved ~97% of storage, and reranking brought recall back to 99%.</li>
-      </ul>
-      <p class="stack">Python &middot; FAISS &middot; NumPy &middot; pandas &middot; netFound</p>
-    </article>
-
-    <article class="app">
-      <h3><a href="https://github.com/quentinmaret/macro-placement">Macro placer</a></h3>
-      <p class="cmd">./macro_placer --tournament --deterministic</p>
-      <ul>
-        <li>Co-developed a deterministic tournament placer for the Partcl/HRT challenge that generates and ranks VLSI macro-placement candidates.</li>
-        <li>Candidate generation and scoring, graph/anchor heuristics and spacing metrics to optimize proxy cost.</li>
-        <li>Experiment logging and ablation tools to evaluate individual heuristics.</li>
-      </ul>
-      <p class="stack">Python &middot; PyTorch &middot; NumPy &middot; OpenROAD</p>
     </article>
 
     <article class="app">
@@ -396,18 +388,29 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;font-size:14.5px;colo
       <p class="cmd">./field_finder --sport=soccer --days=3</p>
       <ul>
         <li>Next.js app that compares NYC Parks field availability across several days in one table, with boroughs, park names and expandable permit details.</li>
-        <li>Reverse-engineered the permit map's vector tiles into a catalog of ~5,200 fields, joined to NYC Open Data park names.</li>
+        <li>Reverse engineered the permit map's vector tiles into a catalog of ~5,200 fields, joined to NYC Open Data park names.</li>
         <li>Found the public JSON endpoints behind the map: four bulk calls per day regardless of field count, with TTL disk caching and slot detail fetched only on expand.</li>
       </ul>
       <p class="stack">TypeScript &middot; Next.js &middot; React &middot; Tailwind &middot; open data</p>
     </article>
 
     <article class="app">
+        <h3><a href="https://github.com/quentinmaret/macro-placement">Macro placer</a></h3>
+        <p class="cmd">./macro_placer --tournament --deterministic</p>
+        <ul>
+          <li>Co-developed a deterministic tournament placer for the Partcl/HRT challenge that generates and ranks VLSI macro-placement candidates.</li>
+          <li>Candidate generation and scoring, graph/anchor heuristics and spacing metrics to optimize proxy cost.</li>
+          <li>Experiment logging and ablation tools to evaluate individual heuristics.</li>
+        </ul>
+        <p class="stack">Python &middot; PyTorch &middot; NumPy &middot; OpenROAD</p>
+      </article>
+
+    <article class="app">
       <h3>LZW codec</h3>
       <p class="cmd">./lzw -c --maxbits=16 &lt; in.bin &gt; out.lzw</p>
       <ul>
-        <li>Compressed binary streams with a C LZW codec using bit-level output and a MAXBITS code-width limit.</li>
-        <li>Chained hash-table dictionary lookups; verified lossless round trips across binary inputs.</li>
+        <li>Compressed binary streams with a C LZW codec using bit level output and a MAXBITS code width limit.</li>
+        <li>Chained hash table dictionary lookups; verified lossless round trips across binary inputs.</li>
       </ul>
       <p class="stack">C &middot; Python &middot; compression</p>
     </article>
@@ -417,7 +420,7 @@ footer{border-top:1px solid var(--ink);padding:14px 0 40px;font-size:14.5px;colo
       <p class="cmd">./checkers --bot=minimax --difficulty=hard</p>
       <ul>
         <li>Playable checkers module for a course's online gaming platform (Chi Game), with game rules and multiple bot opponents.</li>
-        <li>Minimax-based hard bot; contributions merged through pull requests, code review and issue tracking.</li>
+        <li>Minimax based hard bot; contributions merged through pull requests, code review and issue tracking.</li>
       </ul>
       <p class="stack">JavaScript &middot; Phaser 3 &middot; Linux</p>
     </article>
